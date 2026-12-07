@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peluquería Marfil UNISEX · Maracena (Granada)</title>
+  <meta name="description" content="Peluquería Marfil UNISEX en Maracena (Granada). Atención personalizada por Elena y Marcos, cita online 24/7, carta de servicios y tarifas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Datos estructurados SEO local para Peluquería Marfil UNISEX en Maracena -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Peluquería Marfil UNISEX",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Maracena",
+      "addressRegion": "Granada",
+      "addressCountry": "ES"
+    }
+  }
+  </script>
+
+  <style>
+    /* =====================================================================
+       PALETA EDITORIAL EN CREMA / MARFIL Y VARIABLES DE DISEÑO
+       ===================================================================== */
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-warm: #f3ece2;
+      --ink: #1e1916;
+      --muted: #675d54;
+      --accent: #a67247;
+      --accent-dark: #855732;
+      --line: #e5ddd2;
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* =====================================================================
+       CABECERA STICKY CON ESTADO EN VIVO, MIS CITAS Y ACCESO PROPIETARIO
+       ===================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .brand-name span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    .status-line {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--warn);
+      flex-shrink: 0;
+    }
+
+    .dot.open {
+      background: var(--ok);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-warm);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    .alert-badge {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
+
+    /* =====================================================================
+       PORTADA / HERO
+       ===================================================================== */
+    .hero {
+      padding: 28px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 290px;
+      display: flex;
+      align-items: flex-end;
+      background: #231d19;
+      border: 1px solid var(--line);
+    }
+
+    .hero-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.62;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 24px;
+      color: #ffffff;
+      background: linear-gradient(to top, rgba(20, 16, 13, 0.92), rgba(20, 16, 13, 0.25) 75%, transparent);
+      width: 100%;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 560px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       SECCIONES Y FLUJO DE RESERVA EN 3 PASOS
+       ===================================================================== */
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 18px;
+    }
+
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(30, 25, 22, 0.04);
+    }
+
+    .steps-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-warm);
+      color: var(--muted);
+    }
+
+    .step-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-warm);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.3%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .cat-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .cat-btn {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface-warm);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .cat-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .srv-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .srv-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .srv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .srv-item.selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .srv-item.selected .srv-meta {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .srv-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .srv-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .srv-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .srv-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .srv-price {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .spec-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .spec-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .spec-btn.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .spec-btn.selected span {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .spec-btn strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .spec-btn span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .days-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    @media (max-width: 520px) {
+      .days-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .day-btn {
+      padding: 9px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .day-btn.selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .day-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.75;
+    }
+
+    .day-btn strong {
+      display: block;
+      font-size: 16px;
+      margin: 1px 0;
+    }
+
+    .day-btn span {
+      display: block;
+      font-size: 10.5px;
+      opacity: 0.75;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .slots-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .slot-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .slot-btn.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .slot-btn.taken {
+      background: #f1ede6;
+      color: #9c9288;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .form-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .form-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-fields .full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .summary-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-warm);
+      margin-bottom: 14px;
+    }
+
+    .actions-pair {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions-pair .btn-outline {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .actions-pair .btn-dark {
+      flex: 2;
+      min-width: 180px;
+    }
+
+    /* =====================================================================
+       TARJETAS, GALERÍA Y CONÓCENOS
+       ===================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px;
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .featured-img-wrap {
+      position: relative;
+      height: 150px;
+    }
+
+    .featured-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(30, 25, 22, 0.88);
+      color: #ffffff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       MODALES (MIS CITAS Y PIN DEL PROPIETARIO) Y AVISOS EN PANTALLA
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 13, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .inline-notice {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       PANEL DEL PROPIETARIO
+       ===================================================================== */
+    #ownerPanel {
+      display: none;
+      padding: 32px 0 48px;
+      background: #f2ece3;
+      min-height: 75vh;
+    }
+
+    .owner-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .owner-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .owner-tab.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .schedule-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .day-sched-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .day-sched-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .time-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .slot-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .slot-chip button {
+      border: none;
+      background: none;
+      color: #b91c1c;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       PIE DE PÁGINA CON REFERENCIA COMERCIAL DISCRETA DE OPTIS
+       ===================================================================== */
+    footer {
+      background: var(--surface-warm);
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+    }
+
+    .optis-footer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .optis-footer-copy strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .optis-footer-copy span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabecera principal -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#inicio" class="brand" onclick="closeOwnerIfOpen()">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-name">Peluquería Marfil <span>UNISEX</span></div>
+          <div class="status-line">
+            <span id="statusDot" class="dot"></span>
+            <span id="statusText">Comprobando horario...</span>
+          </div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline" onclick="openMyAppointments()">Mis citas (<span id="myCount">0</span>)</button>
+        <button type="button" id="ownerBtn" class="btn btn-outline" title="Acceso propietario" onclick="handleOwnerAccess()">
+          🔒 Dueño <span id="alertBadge" class="alert-badge" style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sitio público de Peluquería Marfil UNISEX -->
+  <main id="publicSite">
+    <!-- Inicio / Presentación -->
+    <div id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <img
+            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80"
+            alt="Peluquería Marfil UNISEX en Maracena"
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x500/231d19/faf7f2?text=Peluqueria+Marfil+UNISEX';"
+          />
+          <div class="hero-overlay">
+            <div class="hero-badges">
+              <span class="badge">Cita Online 24/7</span>
+              <span class="badge">Maracena · Granada</span>
+            </div>
+            <h1>Peluquería Marfil Unisex</h1>
+            <p>Atención cercana y personalizada por Elena y Marcos. Reserva tu hueco sin esperas en Maracena.</p>
+            <div class="hero-cta-row">
+              <a href="#reservar" class="btn btn-accent">Reservar cita ahora</a>
+              <a href="#tarifas" class="btn btn-outline">Ver carta y tarifas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agenda Inteligente 24H en 3 pasos -->
+    <section id="reservar">
+      <div class="container">
+        <div class="eyebrow">AGENDA INTELIGENTE 24H</div>
+        <div class="steps-header">
+          <h2 class="sec-title">Reserva tu cita</h2>
+          <div class="step-pills">
+            <span id="pill1" class="step-pill active">1·Servicio</span>
+            <span id="pill2" class="step-pill">2·Hora</span>
+            <span id="pill3" class="step-pill">3·Datos</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+
+        <div class="booking-box">
+          <!-- Paso 1 -->
+          <div id="step1">
+            <label style="font-size:13px;color:var(--ink);margin-bottom:8px;">1. Elige un servicio:</label>
+            <div class="cat-tabs" id="catTabs">
+              <button type="button" class="cat-btn active" data-cat="Destacados" onclick="setCategory('Destacados')">Destacados</button>
+              <button type="button" class="cat-btn" data-cat="Caballero" onclick="setCategory('Caballero')">Caballero</button>
+              <button type="button" class="cat-btn" data-cat="Señora" onclick="setCategory('Señora')">Señora</button>
+              <button type="button" class="cat-btn" data-cat="Color & Ritual" onclick="setCategory('Color & Ritual')">Color &amp; Ritual</button>
+            </div>
+
+            <div id="serviceList" class="srv-list"></div>
+
+            <label style="font-size:13px;color:var(--ink);margin-bottom:8px;">2. Elige especialista:</label>
+            <div class="spec-grid">
+              <button type="button" class="spec-btn selected" data-spec="Cualquiera" onclick="setSpecialist('Cualquiera')">
+                <strong>Cualquiera</strong>
+                <span>Primer hueco</span>
+              </button>
+              <button type="button" class="spec-btn" data-spec="Elena" onclick="setSpecialist('Elena')">
+                <strong>Elena</strong>
+                <span>Color y Señora</span>
+              </button>
+              <button type="button" class="spec-btn" data-spec="Marcos" onclick="setSpecialist('Marcos')">
+                <strong>Marcos</strong>
+                <span>Caballero y Barba</span>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-dark" style="width:100%;padding:12px;" onclick="goToStep(2)">Elegir Día y Hora →</button>
+          </div>
+
+          <!-- Paso 2 -->
+          <div id="step2" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+              <strong id="step2Summary" style="font-size:14px;"></strong>
+              <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:12px;" onclick="goToStep(1)">← Cambiar</button>
+            </div>
+            <label>1. Selecciona el día:</label>
+            <div id="daysRow" class="days-row"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label id="selectedDayLabel" style="margin:0;color:var(--ink);"></label>
+              <span style="font-size:11.5px;color:var(--muted);">Tachado = Ocupado</span>
+            </div>
+            <div id="slotsGrid" class="slots-grid"></div>
+            <div id="step2Notice" class="inline-notice"></div>
+            <div class="actions-pair" style="margin-top:10px;">
+              <button type="button" class="btn btn-outline" onclick="goToStep(1)">Atrás</button>
+              <button type="button" id="toStep3Btn" class="btn btn-dark" onclick="goToStep(3)">Continuar →</button>
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div id="step3" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:14px;">Tus datos para confirmar:</strong>
+              <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:12px;" onclick="goToStep(2)">← Cambiar hora</button>
+            </div>
+            <div class="summary-strip">
+              <div>
+                <div id="confirmSrvName" style="font-weight:700;font-size:14.5px;"></div>
+                <div id="confirmSlotInfo" style="font-size:12.5px;color:var(--muted);"></div>
+              </div>
+              <div id="confirmPrice" class="serif" style="font-size:24px;font-weight:700;color:var(--accent-dark);"></div>
+            </div>
+
+            <form id="bookingForm" onsubmit="confirmBooking(event)">
+              <div class="form-fields">
+                <div>
+                  <label for="clientName">Nombre completo *</label>
+                  <input id="clientName" type="text" required placeholder="Ej: Laura García" />
+                </div>
+                <div>
+                  <label for="clientPhone">Teléfono móvil *</label>
+                  <input id="clientPhone" type="tel" required placeholder="Ej: 612 345 678" />
+                </div>
+                <div class="full">
+                  <label for="clientNote">Nota opcional (ej. pelo largo, referencia)</label>
+                  <input id="clientNote" type="text" placeholder="Opcional: déjanos cualquier detalle..." />
+                </div>
+              </div>
+              <div class="actions-pair">
+                <button type="button" class="btn btn-outline" onclick="goToStep(2)">Atrás</button>
+                <button type="submit" class="btn btn-dark">✓ Confirmar cita</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="bookingConfirmed" style="display:none;margin-top:16px;padding:14px;border-radius:12px;background:#ecfdf5;border:1px solid #86efac;color:#14532d;font-size:13.5px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta & Tarifas -->
+    <section id="tarifas">
+      <div class="container">
+        <div class="eyebrow">CARTA &amp; TARIFAS</div>
+        <h2 class="sec-title">Servicios Destacados</h2>
+        <p class="sec-sub">Toca un servicio para cargarlo directamente en la reserva.</p>
+        <div id="featuredGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Galería de Trabajos -->
+    <section id="galeria">
+      <div class="container">
+        <div class="eyebrow">GALERÍA DEL SALÓN</div>
+        <h2 class="sec-title">Trabajos y Estilo</h2>
+        <p class="sec-sub">Cortes definidos, coloración cuidada y acabados adaptados a cada persona.</p>
+        <div class="grid-3">
+          <div class="featured-card" onclick="quickPickService('balayage-color')">
+            <div class="featured-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80"
+                alt="Color y mechas balayage en Peluquería Marfil"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x360/f3ece2/1e1916?text=Balayage+%26+Color';"
+              />
+            </div>
+            <div style="padding:12px 14px;">
+              <div style="font-weight:700;font-size:14px;">Color y luminosidad</div>
+              <div style="font-size:12px;color:var(--muted);">Tonos equilibrados y brillo natural</div>
+            </div>
+          </div>
+          <div class="featured-card" onclick="quickPickService('corte-caballero')">
+            <div class="featured-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80"
+                alt="Corte caballero en Peluquería Marfil"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x360/f3ece2/1e1916?text=Corte+Caballero';"
+              />
+            </div>
+            <div style="padding:12px 14px;">
+              <div style="font-weight:700;font-size:14px;">Corte caballero y acabado</div>
+              <div style="font-size:12px;color:var(--muted);">Líneas limpias y fácil peinado</div>
+            </div>
+          </div>
+          <div class="featured-card" onclick="quickPickService('corte-barba')">
+            <div class="featured-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80"
+                alt="Ritual de barba en Peluquería Marfil"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x360/f3ece2/1e1916?text=Ritual+de+Barba';"
+              />
+            </div>
+            <div style="padding:12px 14px;">
+              <div style="font-weight:700;font-size:14px;">Perfilado y ritual de barba</div>
+              <div style="font-size:12px;color:var(--muted);">Cuidado detallado con confort</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conócenos, Horario y Ubicación -->
+    <section id="conocenos">
+      <div class="container">
+        <div class="eyebrow">MARACENA · GRANADA</div>
+        <h2 class="sec-title">Conócenos, Horario y Contacto</h2>
+        <p class="sec-sub">Un salón cercano y cuidado donde cada corte o color se adapta a tu ritmo.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="font-size:22px;margin-bottom:6px;">Nuestro Equipo</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);">
+              Atención directa por <strong>Elena</strong> (coloración, balayage y señora) y <strong>Marcos</strong> (corte caballero, degradados y ritual de barba).
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:22px;margin-bottom:6px;">Horario Habitual</h3>
+            <div id="scheduleText" style="font-size:13px;color:var(--muted);line-height:1.6;"></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:22px;margin-bottom:6px;">Maracena · Contacto</h3>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+              Maracena, Granada · Consulta previa o dudas por WhatsApp.
+            </p>
+            <a id="whatsappSalonLink" href="https://wa.me/34603024113?text=Hola%2C%20quer%C3%ADa%20consultar%20informaci%C3%B3n%20en%20Peluquer%C3%ADa%20Marfil." target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;">
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Panel del Propietario (protegido por PIN) -->
+  <section id="ownerPanel">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <div>
+          <div class="eyebrow">PANEL DEL PROPIETARIO</div>
+          <h2 class="sec-title">Gestión · Peluquería Marfil</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="lockOwnerPanel()">Bloquear</button>
+          <button type="button" class="btn btn-dark" onclick="closeOwnerIfOpen()">Ver Web</button>
+        </div>
+      </div>
+
+      <div class="owner-tabs">
+        <button type="button" class="owner-tab active" onclick="switchOwnerTab('calendario', this)">Calendario y Avisos</button>
+        <button type="button" class="owner-tab" onclick="switchOwnerTab('caja', this)">Flujo de Caja</button>
+        <button type="button" class="owner-tab" onclick="switchOwnerTab('servicios', this)">Servicios y Precios</button>
+        <button type="button" class="owner-tab" onclick="switchOwnerTab('seguridad', this)">Horarios, Teléfono y PIN</button>
+      </div>
+
+      <div id="tab-calendario" class="card"></div>
+      <div id="tab-caja" class="card" style="display:none;"></div>
+      <div id="tab-servicios" class="card" style="display:none;"></div>
+      <div id="tab-seguridad" class="card" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- Pie de página con llamada a la acción discreta de OPTIS -->
+  <footer>
+    <div class="container optis-footer-box">
+      <div class="optis-footer-copy">
+        <strong>¿Te gusta esta página web?</strong>
+        <span>En OPTIS podemos crear una solución digital adaptada a tu negocio.</span>
+      </div>
+      <a href="https://optis.es" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+        SOLICITAR INFORMACIÓN A OPTIS
+      </a>
+    </div>
+  </footer>
+
+  <!-- Modal Mis Citas -->
+  <div id="myModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="myModalTitle">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="myModalTitle" style="font-size:24px;">Mis citas</h3>
+        <button type="button" class="btn btn-outline" style="padding:5px 11px;" onclick="closeMyAppointments()">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">
+        Citas guardadas en este navegador. Puedes filtrar por teléfono o cancelar una cita.
+      </p>
+      <input id="filterPhone" type="tel" placeholder="Filtrar por teléfono..." oninput="renderMyList()" style="margin-bottom:14px;" />
+      <div id="myAppointmentsList"></div>
+    </div>
+  </div>
+
+  <!-- Modal PIN Propietario -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-panel" style="max-width:380px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="pinModalTitle" style="font-size:24px;">Acceso Propietario</h3>
+        <button type="button" class="btn btn-outline" style="padding:5px 11px;" onclick="closePinModal()">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">
+        Introduce el código PIN de acceso (por defecto <strong>1234</strong>).
+      </p>
+      <form onsubmit="verifyPin(event)">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" required placeholder="Código PIN" style="margin-bottom:10px;text-align:center;font-size:18px;letter-spacing:0.2em;" />
+        <div id="pinError" style="display:none;color:#b91c1c;font-size:12.5px;margin-bottom:10px;"></div>
+        <button type="submit" class="btn btn-dark" style="width:100%;padding:11px;">Entrar al panel</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       PERSISTENCIA LOCAL, HORARIOS, RESERVAS, AVISOS WHATSAPP Y FLUJO DE CAJA
+       ===================================================================== */
+    const STORAGE_KEY = 'marfil_unisex_state_v4';
+    const todayStr = new Date().toISOString().split('T')[0];
+
+    const DEFAULT_STATE = {
+      pin: '1234',
+      ownerPhone: '34603024113',
+      ownerAlerts: [],
+      failedAttempts: 0,
+      lockUntil: 0,
+      ownerUnlocked: false,
+      schedule: {
+        days: {
+          lunes: { closedMorning: true, morningOpen: '', morningClose: '', closedAfternoon: false, afternoonOpen: '16:30', afternoonClose: '20:00' },
+          martes: { closedMorning: false, morningOpen: '09:30', morningClose: '13:30', closedAfternoon: false, afternoonOpen: '16:30', afternoonClose: '20:00' },
+          miercoles: { closedMorning: false, morningOpen: '09:30', morningClose: '13:30', closedAfternoon: false, afternoonOpen: '16:30', afternoonClose: '20:00' },
+          jueves: { closedMorning: false, morningOpen: '09:30', morningClose: '13:30', closedAfternoon: false, afternoonOpen: '16:30', afternoonClose: '20:00' },
+          viernes: { closedMorning: false, morningOpen: '09:30', morningClose: '13:30', closedAfternoon: false, afternoonOpen: '16:30', afternoonClose: '20:00' },
+          sabado: { closedMorning: false, morningOpen: '09:00', morningClose: '14:00', closedAfternoon: true, afternoonOpen: '', afternoonClose: '' }
+        },
+        slots: ['09:30', '10:30', '11:30', '12:30', '16:30', '17:30', '18:30', '19:30']
+      },
+      services: [
+        {
+          id: 'corte-caballero',
+          name: 'Corte Caballero',
+          cat: 'Caballero',
+          featured: true,
+          duration: 30,
+          price: 12,
+          img: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=500&q=80'
+        },
+        {
+          id: 'corte-senora',
+          name: 'Corte y Peinado Señora',
+          cat: 'Señora',
+          featured: true,
+          duration: 45,
+          price: 22,
+          img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=80'
+        },
+        {
+          id: 'corte-barba',
+          name: 'Corte + Ritual Barba',
+          cat: 'Caballero',
+          featured: true,
+          duration: 45,
+          price: 17,
+          img: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=500&q=80'
+        },
+        {
+          id: 'balayage-color',
+          name: 'Color / Mechas Balayage',
+          cat: 'Color & Ritual',
+          featured: true,
+          duration: 90,
+          price: 38,
+          img: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&q=80'
+        }
+      ],
+      appointments: [
+        {
+          id: 'MF-101',
+          client: 'Carlos Navarro',
+          phone: '654 112 233',
+          serviceId: 'corte-caballero',
+          specialist: 'Marcos',
+          date: todayStr,
+          time: '17:30',
+          note: '',
+          status: 'Confirmada'
+        },
+        {
+          id: 'MF-102',
+          client: 'Marta López',
+          phone: '678 445 566',
+          serviceId: 'corte-senora',
+          specialist: 'Elena',
+          date: todayStr,
+          time: '18:30',
+          note: 'Pelo media melena',
+          status: 'Completada'
+        }
+      ],
+      cashMovements: [
+        { id: 'CM-1', date: todayStr, type: 'entrada', concept: 'Caja inicial del día', amount: 40 },
+        { id: 'CM-2', date: todayStr, type: 'salida', concept: 'Tintes y revelado de reposición', amount: 28 }
+      ]
+    };
+
+    const DAY_KEYS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+    const DAY_LABELS = {
+      lunes: 'Lunes',
+      martes: 'Martes',
+      miercoles: 'Miércoles',
+      jueves: 'Jueves',
+      viernes: 'Viernes',
+      sabado: 'Sábado'
+    };
+
+    let state = loadState();
+    let activeCat = 'Destacados';
+    let selectedSrvId = state.services[0]?.id || '';
+    let selectedSpec = 'Cualquiera';
+    let selectedDay = todayStr;
+    let selectedSlot = '';
+    let calDate = todayStr;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        merged.schedule = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE.schedule)), parsed.schedule || {});
+        merged.schedule.days = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE.schedule.days)), (parsed.schedule && parsed.schedule.days) || {});
+        merged.ownerAlerts = Array.isArray(parsed.ownerAlerts) ? parsed.ownerAlerts : [];
+        return merged;
+      } catch (err) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Continúa en memoria si el almacenamiento local no está disponible
+      }
+      updateAlertBadge();
+    }
+
+    function setInlineNotice(id, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!text) {
+        el.style.display = 'none';
+        el.textContent = '';
+        return;
+      }
+      el.style.display = 'block';
+      el.textContent = text;
+    }
+
+    function normalizeWaPhone(rawPhone) {
+      const digits = String(rawPhone || '').replace(/\D+/g, '');
+      if (!digits) return '34603024113';
+      if (digits.length === 9) return '34' + digits;
+      return digits;
+    }
+
+    function buildOwnerWhatsappUrl(appt, srv) {
+      const targetPhone = normalizeWaPhone(state.ownerPhone);
+      const text = [
+        'Nueva cita en Peluquería Marfil UNISEX (' + appt.id + '):',
+        'Cliente: ' + appt.client + ' (' + appt.phone + ')',
+        'Servicio: ' + srv.name + ' (' + srv.price + '€)',
+        'Especialista: ' + appt.specialist,
+        'Fecha y hora: ' + formatNiceDate(appt.date) + ' a las ' + appt.time + 'h',
+        appt.note ? 'Nota: ' + appt.note : ''
+      ].filter(Boolean).join('\n');
+      return 'https://wa.me/' + targetPhone + '?text=' + encodeURIComponent(text);
+    }
+
+    function syncSalonWhatsappLink() {
+      const linkEl = document.getElementById('whatsappSalonLink');
+      if (!linkEl) return;
+      const targetPhone = normalizeWaPhone(state.ownerPhone);
+      const msg = encodeURIComponent('Hola, quería consultar información en Peluquería Marfil.');
+      linkEl.href = 'https://wa.me/' + targetPhone + '?text=' + msg;
+    }
+
+    function updateAlertBadge() {
+      const unread = (state.ownerAlerts || []).filter(a => !a.read).length;
+      const badge = document.getElementById('alertBadge');
+      if (!badge) return;
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.style.display = 'inline-block';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function timeToMins(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return null;
+      const [h, m] = hhmm.split(':').map(Number);
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      return h * 60 + m;
+    }
+
+    function formatDaySummary(d) {
+      const mText = d.closedMorning ? 'Mañanas: Cerrado' : ('Mañanas: ' + (d.morningOpen || '--:--') + ' a ' + (d.morningClose || '--:--'));
+      const aText = d.closedAfternoon ? 'Tardes: Cerrado' : ('Tardes: ' + (d.afternoonOpen || '--:--') + ' a ' + (d.afternoonClose || '--:--'));
+      if (d.closedMorning && d.closedAfternoon) return 'Cerrado todo el día';
+      if (d.closedMorning) return mText + ' · ' + aText;
+      if (d.closedAfternoon) return mText;
+      return mText + ' · ' + aText;
+    }
+
+    function updateOpenStatus() {
+      const now = new Date();
+      const jsDay = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      let isOpen = false;
+      let label = 'Cerrado · Abre martes';
+
+      if (jsDay === 0) {
+        label = 'Cerrado hoy (Domingo) · Abre lunes 16:30';
+      } else {
+        const key = DAY_KEYS[jsDay - 1];
+        const cfg = state.schedule.days[key];
+        const mStart = !cfg.closedMorning ? timeToMins(cfg.morningOpen) : null;
+        const mEnd = !cfg.closedMorning ? timeToMins(cfg.morningClose) : null;
+        const aStart = !cfg.closedAfternoon ? timeToMins(cfg.afternoonOpen) : null;
+        const aEnd = !cfg.closedAfternoon ? timeToMins(cfg.afternoonClose) : null;
+
+        const inM = mStart !== null && mEnd !== null && mins >= mStart && mins < mEnd;
+        const inA = aStart !== null && aEnd !== null && mins >= aStart && mins < aEnd;
+        isOpen = inM || inA;
+
+        if (inM) {
+          label = 'Abierto ahora · Cierra ' + cfg.morningClose;
+        } else if (mStart !== null && mins < mStart) {
+          label = 'Cerrado · Abre ' + cfg.morningOpen;
+        } else if (inA) {
+          label = 'Abierto ahora · Cierra ' + cfg.afternoonClose;
+        } else if (aStart !== null && mins < aStart) {
+          label = 'Cerrado · Abre tarde ' + cfg.afternoonOpen;
+        } else {
+          label = 'Cerrado por hoy';
+        }
+      }
+
+      document.getElementById('statusDot').classList.toggle('open', isOpen);
+      document.getElementById('statusText').textContent = label;
+
+      document.getElementById('scheduleText').innerHTML = DAY_KEYS.map(k =>
+        '<strong>' + DAY_LABELS[k] + ':</strong> ' + formatDaySummary(state.schedule.days[k])
+      ).join('<br>');
+    }
+
+    function setCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderServicesList();
+    }
+
+    function renderServicesList() {
+      const filtered = activeCat === 'Destacados'
+        ? state.services
+        : state.services.filter(s => s.cat === activeCat);
+      const list = filtered.length ? filtered : state.services;
+      if (!list.some(s => s.id === selectedSrvId)) {
+        selectedSrvId = list[0].id;
+      }
+      document.getElementById('serviceList').innerHTML = list.map(s => {
+        const sel = s.id === selectedSrvId;
+        return `
+          <button type="button" class="srv-item ${sel ? 'selected' : ''}" onclick="selectService('${s.id}')">
+            <img class="srv-thumb" src="${s.img}" alt="${s.name}" onerror="this.onerror=null;this.src='https://placehold.co/96x96/f3ece2/1e1916?text=Marfil';" />
+            <div class="srv-info">
+              <div class="srv-title">${s.name}</div>
+              <div class="srv-meta">${s.duration} min · ${s.cat}</div>
+            </div>
+            <div class="srv-price">${s.price}€</div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('featuredGrid').innerHTML = state.services.map(s => `
+        <div class="featured-card" onclick="quickPickService('${s.id}')">
+          <div class="featured-img-wrap">
+            <img src="${s.img}" alt="${s.name}" onerror="this.onerror=null;this.src='https://placehold.co/500x300/f3ece2/1e1916?text=Marfil';" />
+            <span class="price-tag">${s.price}€</span>
+          </div>
+          <div style="padding:12px 14px;">
+            <div style="font-weight:700;font-size:14.5px;">${s.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${s.duration} min · Reservar al instante</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectService(id) {
+      selectedSrvId = id;
+      renderServicesList();
+    }
+
+    function quickPickService(id) {
+      selectedSrvId = id;
+      renderServicesList();
+      goToStep(2);
+      document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setSpecialist(spec) {
+      selectedSpec = spec;
+      document.querySelectorAll('.spec-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.spec === spec);
+      });
+    }
+
+    function goToStep(step) {
+      setInlineNotice('step2Notice', '');
+
+      if (step === 3 && !selectedSlot) {
+        goToStep(2);
+        setInlineNotice('step2Notice', 'Selecciona una hora disponible antes de continuar.');
+        return;
+      }
+
+      document.getElementById('step1').style.display = step === 1 ? 'block' : 'none';
+      document.getElementById('step2').style.display = step === 2 ? 'block' : 'none';
+      document.getElementById('step3').style.display = step === 3 ? 'block' : 'none';
+
+      ['pill1', 'pill2', 'pill3'].forEach((id, idx) => {
+        document.getElementById(id).classList.toggle('active', idx + 1 === step);
+      });
+      document.getElementById('progressBar').style.width = (step * 33.33) + '%';
+
+      if (step === 2) {
+        const srv = getSelectedService();
+        document.getElementById('step2Summary').textContent = srv.name + ' · ' + selectedSpec;
+        renderDaysAndSlots();
+      }
+      if (step === 3) {
+        const srv = getSelectedService();
+        document.getElementById('confirmSrvName').textContent = srv.name;
+        document.getElementById('confirmSlotInfo').textContent = formatNiceDate(selectedDay) + ' · ' + selectedSlot + 'h · Con ' + selectedSpec;
+        document.getElementById('confirmPrice').textContent = srv.price + '€';
+      }
+    }
+
+    function getSelectedService() {
+      return state.services.find(s => s.id === selectedSrvId) || state.services[0];
+    }
+
+    function getAllowedSlotsForDate(isoDate) {
+      const d = new Date(isoDate + 'T00:00:00');
+      const jsDay = d.getDay();
+      if (jsDay === 0) return [];
+      const key = DAY_KEYS[jsDay - 1];
+      const cfg = state.schedule.days[key];
+      const mStart = !cfg.closedMorning ? timeToMins(cfg.morningOpen) : null;
+      const mEnd = !cfg.closedMorning ? timeToMins(cfg.morningClose) : null;
+      const aStart = !cfg.closedAfternoon ? timeToMins(cfg.afternoonOpen) : null;
+      const aEnd = !cfg.closedAfternoon ? timeToMins(cfg.afternoonClose) : null;
+
+      return state.schedule.slots.filter(slot => {
+        const sMins = timeToMins(slot);
+        if (sMins === null) return false;
+        const inM = mStart !== null && mEnd !== null && sMins >= mStart && sMins < mEnd;
+        const inA = aStart !== null && aEnd !== null && sMins >= aStart && sMins < aEnd;
+        return inM || inA;
+      });
+    }
+
+    function renderDaysAndSlots() {
+      const days = [];
+      const dayNames = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
+      const monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      const base = new Date(todayStr + 'T00:00:00');
+      for (let i = 0; i < 6; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = d.toISOString().split('T')[0];
+        days.push({
+          iso,
+          top: i === 0 ? 'HOY' : (i === 1 ? 'MAÑANA' : dayNames[d.getDay()]),
+          num: d.getDate(),
+          sub: monthNames[d.getMonth()]
+        });
+      }
+      if (!days.some(x => x.iso === selectedDay)) selectedDay = days[0].iso;
+
+      document.getElementById('daysRow').innerHTML = days.map(d => `
+        <button type="button" class="day-btn ${d.iso === selectedDay ? 'selected' : ''}" onclick="pickDay('${d.iso}')">
+          <small>${d.top}</small>
+          <strong>${d.num}</strong>
+          <span>${d.sub}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('selectedDayLabel').textContent = formatNiceDate(selectedDay);
+
+      const allowedSlots = getAllowedSlotsForDate(selectedDay);
+      const takenTimes = state.appointments
+        .filter(a => a.date === selectedDay && a.status !== 'Cancelada' && (selectedSpec === 'Cualquiera' || a.specialist === selectedSpec))
+        .map(a => a.time);
+
+      const freeSlots = allowedSlots.filter(t => !takenTimes.includes(t));
+      if (!freeSlots.includes(selectedSlot)) {
+        selectedSlot = freeSlots[0] || '';
+      }
+
+      if (!allowedSlots.length) {
+        document.getElementById('slotsGrid').innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:var(--muted);padding:8px 0;">Sin horas configuradas para este día.</div>';
+      } else {
+        document.getElementById('slotsGrid').innerHTML = allowedSlots.map(t => {
+          const isTaken = takenTimes.includes(t);
+          const isSel = !isTaken && t === selectedSlot;
+          return `
+            <button type="button"
+              class="slot-btn ${isTaken ? 'taken' : (isSel ? 'selected' : '')}"
+              ${isTaken ? 'disabled' : ''}
+              onclick="pickSlot('${t}')">${t}</button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('toStep3Btn').disabled = !selectedSlot;
+    }
+
+    function pickDay(iso) {
+      selectedDay = iso;
+      renderDaysAndSlots();
+    }
+
+    function pickSlot(time) {
+      selectedSlot = time;
+      setInlineNotice('step2Notice', '');
+      renderDaysAndSlots();
+    }
+
+    function formatNiceDate(iso) {
+      const d = new Date(iso + 'T00:00:00');
+      return d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    function confirmBooking(e) {
+      e.preventDefault();
+      const srv = getSelectedService();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const note = document.getElementById('clientNote').value.trim();
+      if (!name || !phone || !selectedSlot) return;
+
+      const appt = {
+        id: 'MF-' + Math.floor(200 + Math.random() * 799),
+        client: name,
+        phone,
+        serviceId: srv.id,
+        specialist: selectedSpec,
+        date: selectedDay,
+        time: selectedSlot,
+        note,
+        status: 'Confirmada'
+      };
+      state.appointments.unshift(appt);
+
+      const waUrl = buildOwnerWhatsappUrl(appt, srv);
+      state.ownerAlerts.unshift({
+        id: 'AL-' + Date.now(),
+        apptId: appt.id,
+        createdAt: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+        summary: appt.client + ' · ' + srv.name + ' (' + formatNiceDate(appt.date) + ' ' + appt.time + 'h)',
+        waUrl,
+        read: false
+      });
+
+      saveState();
+      updateMyCount();
+
+      const box = document.getElementById('bookingConfirmed');
+      box.style.display = 'block';
+      box.innerHTML =
+        '<strong>✓ Cita confirmada (' + appt.id + ')</strong><br>' +
+        srv.name + ' con ' + appt.specialist + ' · ' + formatNiceDate(appt.date) + ' a las ' + appt.time + 'h (' + appt.client + ').<br>' +
+        '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="margin-top:10px;">Avisar por WhatsApp al teléfono del dueño (+' + normalizeWaPhone(state.ownerPhone) + ')</a>';
+
+      document.getElementById('bookingForm').reset();
+      selectedSlot = '';
+      goToStep(1);
+    }
+
+    function updateMyCount() {
+      const active = state.appointments.filter(a => a.status !== 'Cancelada').length;
+      document.getElementById('myCount').textContent = active;
+    }
+
+    function openMyAppointments() {
+      renderMyList();
+      document.getElementById('myModal').classList.add('open');
+    }
+
+    function closeMyAppointments() {
+      document.getElementById('myModal').classList.remove('open');
+    }
+
+    function renderMyList() {
+      const q = (document.getElementById('filterPhone').value || '').replace(/\s+/g, '').toLowerCase();
+      const list = state.appointments.filter(a => {
+        if (!q) return true;
+        return a.phone.replace(/\s+/g, '').toLowerCase().includes(q);
+      });
+      const container = document.getElementById('myAppointmentsList');
+      if (!list.length) {
+        container.innerHTML = '<p style="font-size:13px;color:var(--muted);">No hay citas registradas con ese criterio.</p>';
+        return;
+      }
+      container.innerHTML = list.map(a => {
+        const srv = state.services.find(s => s.id === a.serviceId) || { name: 'Servicio', price: 0 };
+        return `
+          <div class="card" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-weight:700;font-size:14px;">${srv.name} (${srv.price}€)</div>
+              <div style="font-size:12.5px;color:var(--muted);">${formatNiceDate(a.date)} · ${a.time}h · ${a.specialist} · ${a.client}</div>
+              <div style="font-size:11.5px;font-weight:700;color:${a.status === 'Cancelada' ? '#b91c1c' : 'var(--ok)'};margin-top:2px;">${a.status}</div>
+            </div>
+            ${a.status !== 'Cancelada' ? `<button type="button" class="btn btn-outline" style="padding:6px 11px;font-size:12px;" onclick="cancelAppointment('${a.id}')">Cancelar</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function cancelAppointment(id) {
+      const appt = state.appointments.find(a => a.id === id);
+      if (!appt) return;
+      appt.status = 'Cancelada';
+      saveState();
+      updateMyCount();
+      renderMyList();
+      if (document.getElementById('step2').style.display === 'block') renderDaysAndSlots();
+      if (state.ownerUnlocked) renderOwnerTabs();
+    }
+
+    /* =====================================================================
+       ACCESO POR PIN DEL PROPIETARIO Y PANEL DE GESTIÓN
+       ===================================================================== */
+    function handleOwnerAccess() {
+      if (state.ownerUnlocked) {
+        openOwnerPanel();
+        return;
+      }
+      document.getElementById('pinError').style.display = 'none';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.remove('open');
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      const now = Date.now();
+      const errEl = document.getElementById('pinError');
+      if (state.lockUntil && now < state.lockUntil) {
+        const secs = Math.ceil((state.lockUntil - now) / 1000);
+        errEl.textContent = 'Demasiados intentos. Espera ' + secs + ' segundos.';
+        errEl.style.display = 'block';
+        return;
+      }
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === state.pin) {
+        state.failedAttempts = 0;
+        state.lockUntil = 0;
+        state.ownerUnlocked = true;
+        saveState();
+        closePinModal();
+        openOwnerPanel();
+      } else {
+        state.failedAttempts = (state.failedAttempts || 0) + 1;
+        if (state.failedAttempts >= 5) {
+          state.lockUntil = Date.now() + 30000;
+          state.failedAttempts = 0;
+          errEl.textContent = 'PIN incorrecto. Bloqueado 30 segundos por seguridad.';
+        } else {
+          errEl.textContent = 'PIN incorrecto (' + state.failedAttempts + '/5).';
+        }
+        errEl.style.display = 'block';
+        saveState();
+      }
+    }
+
+    function openOwnerPanel() {
+      (state.ownerAlerts || []).forEach(al => { al.read = true; });
+      saveState();
+      document.getElementById('publicSite').style.display = 'none';
+      document.getElementById('ownerPanel').style.display = 'block';
+      document.getElementById('ownerBtn').innerHTML = '🔓 Dueño';
+      renderOwnerTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeOwnerIfOpen() {
+      if (document.getElementById('ownerPanel').style.display === 'block') {
+        document.getElementById('ownerPanel').style.display = 'none';
+        document.getElementById('publicSite').style.display = 'block';
+        renderServicesList();
+        updateOpenStatus();
+        syncSalonWhatsappLink();
+      }
+    }
+
+    function lockOwnerPanel() {
+      state.ownerUnlocked = false;
+      saveState();
+      document.getElementById('ownerBtn').innerHTML = '🔒 Dueño <span id="alertBadge" class="alert-badge" style="display:none;">0</span>';
+      updateAlertBadge();
+      closeOwnerIfOpen();
+    }
+
+    function switchOwnerTab(tabName, btn) {
+      ['calendario', 'caja', 'servicios', 'seguridad'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = t === tabName ? 'block' : 'none';
+      });
+      document.querySelectorAll('.owner-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderOwnerTabs();
+    }
+
+    function renderOwnerTabs() {
+      renderCalendarTab();
+      renderCashTab();
+      renderServicesTab();
+      renderSecurityTab();
+    }
+
+    function renderCalendarTab() {
+      const dayAppts = state.appointments.filter(a => a.date === calDate);
+      const srvOptions = state.services.map(s => `<option value="${s.id}">${s.name} (${s.price}€)</option>`).join('');
+      const slotOptions = state.schedule.slots.map(t => `<option value="${t}">${t}h</option>`).join('');
+
+      const alertsHtml = (state.ownerAlerts || []).length
+        ? state.ownerAlerts.slice(0, 5).map(al => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;">
+              <div><strong>${al.createdAt}</strong> · ${al.summary}</div>
+              <a href="${al.waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:4px 10px;font-size:11.5px;">WhatsApp</a>
+            </div>
+          `).join('')
+        : '<div style="font-size:12.5px;color:var(--muted);">Sin avisos nuevos registrados aún en este navegador.</div>';
+
+      document.getElementById('tab-calendario').innerHTML = `
+        <div class="day-sched-card" style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:14px;">Avisos de reservas (Teléfono configurado: +${normalizeWaPhone(state.ownerPhone)})</strong>
+            ${(state.ownerAlerts || []).length ? `<button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11.5px;" onclick="clearOwnerAlerts()">Limpiar avisos</button>` : ''}
+          </div>
+          <div style="display:grid;gap:6px;">${alertsHtml}</div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <div>
+            <h3 style="font-size:22px;">Calendario de Citas</h3>
+            <span style="font-size:12.5px;color:var(--muted);">Selecciona un día para revisar o añadir citas.</span>
+          </div>
+          <input type="date" value="${calDate}" onchange="calDate=this.value;renderCalendarTab();" style="max-width:190px;" />
+        </div>
+
+        <form onsubmit="addManualAppointment(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px;padding:12px;border-radius:12px;background:var(--bg);">
+          <input id="mClient" type="text" required placeholder="Cliente" />
+          <input id="mPhone" type="tel" required placeholder="Teléfono" />
+          <select id="mSrv">${srvOptions}</select>
+          <select id="mSpec">
+            <option value="Cualquiera">Cualquiera</option>
+            <option value="Elena">Elena</option>
+            <option value="Marcos">Marcos</option>
+          </select>
+          <select id="mTime">${slotOptions}</select>
+          <button type="submit" class="btn btn-dark">+ Añadir cita</button>
+        </form>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Especialista</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dayAppts.length ? dayAppts.map(a => {
+                const srv = state.services.find(s => s.id === a.serviceId) || { name: 'Servicio', price: 0 };
+                return `
+                  <tr>
+                    <td><strong>${a.time}h</strong></td>
+                    <td>
+                      ${a.client}<br>
+                      <small style="color:var(--muted);">${a.phone}</small>
+                      ${a.note ? `<br><small style="color:var(--accent-dark);">Nota: ${a.note}</small>` : ''}
+                    </td>
+                    <td>${srv.name} (${srv.price}€)</td>
+                    <td>${a.specialist}</td>
+                    <td>
+                      <select onchange="changeApptStatus('${a.id}', this.value)" style="padding:5px 8px;font-size:12px;">
+                        <option value="Confirmada" ${a.status === 'Confirmada' ? 'selected' : ''}>Confirmada</option>
+                        <option value="Completada" ${a.status === 'Completada' ? 'selected' : ''}>Completada</option>
+                        <option value="Cancelada" ${a.status === 'Cancelada' ? 'selected' : ''}>Cancelada</option>
+                      </select>
+                    </td>
+                    <td><button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11.5px;" onclick="deleteAppt('${a.id}')">Borrar</button></td>
+                  </tr>
+                `;
+              }).join('') : `<tr><td colspan="6" style="color:var(--muted);">Sin citas registradas para esta fecha.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function clearOwnerAlerts() {
+      state.ownerAlerts = [];
+      saveState();
+      renderCalendarTab();
+    }
+
+    function addManualAppointment(e) {
+      e.preventDefault();
+      state.appointments.unshift({
+        id: 'MF-' + Math.floor(200 + Math.random() * 799),
+        client: document.getElementById('mClient').value.trim(),
+        phone: document.getElementById('mPhone').value.trim(),
+        serviceId: document.getElementById('mSrv').value,
+        specialist: document.getElementById('mSpec').value,
+        date: calDate,
+        time: document.getElementById('mTime').value,
+        note: '',
+        status: 'Confirmada'
+      });
+      saveState();
+      updateMyCount();
+      renderCalendarTab();
+      renderCashTab();
+    }
+
+    function changeApptStatus(id, status) {
+      const a = state.appointments.find(x => x.id === id);
+      if (!a) return;
+      a.status = status;
+      saveState();
+      updateMyCount();
+      renderCashTab();
+    }
+
+    function deleteAppt(id) {
+      state.appointments = state.appointments.filter(x => x.id !== id);
+      saveState();
+      updateMyCount();
+      renderCalendarTab();
+      renderCashTab();
+    }
+
+    function renderCashTab() {
+      const completedIncome = state.appointments
+        .filter(a => a.status === 'Completada')
+        .reduce((sum, a) => {
+          const s = state.services.find(x => x.id === a.serviceId);
+          return sum + (s ? Number(s.price) : 0);
+        }, 0);
+
+      const confirmedIncome = state.appointments
+        .filter(a => a.status === 'Confirmada')
+        .reduce((sum, a) => {
+          const s = state.services.find(x => x.id === a.serviceId);
+          return sum + (s ? Number(s.price) : 0);
+        }, 0);
+
+      const extraIn = state.cashMovements
+        .filter(m => m.type === 'entrada')
+        .reduce((sum, m) => sum + Number(m.amount), 0);
+
+      const extraOut = state.cashMovements
+        .filter(m => m.type === 'salida')
+        .reduce((sum, m) => sum + Number(m.amount), 0);
+
+      const totalRealIn = completedIncome + extraIn;
+      const projectedTotalIn = completedIncome + confirmedIncome + extraIn;
+      const netRealBalance = totalRealIn - extraOut;
+
+      document.getElementById('tab-caja').innerHTML = `
+        <h3 style="font-size:22px;margin-bottom:4px;">Flujo de Caja Enlazado a Citas</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
+          Las citas <strong>Confirmadas</strong> suman ingreso previsto y las <strong>Completadas</strong> suman ingreso realizado (las <strong>Canceladas</strong> no computan).
+        </p>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card" style="background:var(--bg);">
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;">COBRADO + OTRAS ENTRADAS</div>
+            <div class="serif" style="font-size:26px;font-weight:700;color:var(--ok);">${totalRealIn.toFixed(2)}€</div>
+            <div style="font-size:11.5px;color:var(--muted);">${completedIncome.toFixed(2)}€ completadas · ${extraIn.toFixed(2)}€ extras</div>
+          </div>
+          <div class="card" style="background:var(--bg);">
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;">PREVISTO EN CITAS CONFIRMADAS</div>
+            <div class="serif" style="font-size:26px;font-weight:700;color:var(--accent-dark);">${confirmedIncome.toFixed(2)}€</div>
+            <div style="font-size:11.5px;color:var(--muted);">Total estimado con citas: ${projectedTotalIn.toFixed(2)}€</div>
+          </div>
+          <div class="card" style="background:var(--bg);">
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;">SALDO NETO ACTUAL</div>
+            <div class="serif" style="font-size:26px;font-weight:700;">${netRealBalance.toFixed(2)}€</div>
+            <div style="font-size:11.5px;color:var(--muted);">Salidas / gastos: ${extraOut.toFixed(2)}€</div>
+          </div>
+        </div>
+
+        <form onsubmit="addCashMovement(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px;">
+          <select id="cType">
+            <option value="entrada">Entrada extra (+)</option>
+            <option value="salida">Salida / gasto (-)</option>
+          </select>
+          <input id="cConcept" type="text" required placeholder="Concepto (ej. Tintes, venta producto)" />
+          <input id="cAmount" type="number" step="0.01" min="0.01" required placeholder="Importe (€)" />
+          <button type="submit" class="btn btn-dark">Registrar movimiento</button>
+        </form>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Importe</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${state.cashMovements.map(m => `
+                <tr>
+                  <td>${m.date}</td>
+                  <td>${m.type === 'entrada' ? 'Entrada' : 'Salida'}</td>
+                  <td>${m.concept}</td>
+                  <td style="font-weight:700;color:${m.type === 'entrada' ? 'var(--ok)' : '#b91c1c'};">
+                    ${m.type === 'entrada' ? '+' : '-'}${Number(m.amount).toFixed(2)}€
+                  </td>
+                  <td><button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11.5px;" onclick="deleteCashMovement('${m.id}')">Borrar</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function addCashMovement(e) {
+      e.preventDefault();
+      state.cashMovements.unshift({
+        id: 'CM-' + Date.now(),
+        date: todayStr,
+        type: document.getElementById('cType').value,
+        concept: document.getElementById('cConcept').value.trim(),
+        amount: Number(document.getElementById('cAmount').value)
+      });
+      saveState();
+      renderCashTab();
+    }
+
+    function deleteCashMovement(id) {
+      state.cashMovements = state.cashMovements.filter(m => m.id !== id);
+      saveState();
+      renderCashTab();
+    }
+
+    function renderServicesTab() {
+      document.getElementById('tab-servicios').innerHTML = `
+        <h3 style="font-size:22px;margin-bottom:10px;">Servicios y Precios</h3>
+        <form onsubmit="addServiceItem(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px;">
+          <input id="nsName" type="text" required placeholder="Nombre del servicio" />
+          <select id="nsCat">
+            <option value="Caballero">Caballero</option>
+            <option value="Señora">Señora</option>
+            <option value="Color & Ritual">Color &amp; Ritual</option>
+          </select>
+          <input id="nsDur" type="number" min="10" max="240" value="40" required placeholder="Minutos" />
+          <input id="nsPrice" type="number" min="1" step="0.5" required placeholder="Precio (€)" />
+          <button type="submit" class="btn btn-dark">Añadir</button>
+        </form>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Servicio</th><th>Categoría</th><th>Duración</th><th>Precio (€)</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${state.services.map(s => `
+                <tr>
+                  <td><strong>${s.name}</strong></td>
+                  <td>${s.cat}</td>
+                  <td>${s.duration} min</td>
+                  <td><input type="number" step="0.5" min="1" value="${s.price}" style="width:76px;padding:5px;" onchange="updateServicePrice('${s.id}', this.value)" />€</td>
+                  <td><button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11.5px;" onclick="deleteServiceItem('${s.id}')">Quitar</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function addServiceItem(e) {
+      e.preventDefault();
+      state.services.push({
+        id: 'srv-' + Date.now(),
+        name: document.getElementById('nsName').value.trim(),
+        cat: document.getElementById('nsCat').value,
+        featured: true,
+        duration: Number(document.getElementById('nsDur').value),
+        price: Number(document.getElementById('nsPrice').value),
+        img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=80'
+      });
+      saveState();
+      renderServicesTab();
+    }
+
+    function updateServicePrice(id, val) {
+      const s = state.services.find(x => x.id === id);
+      if (!s) return;
+      s.price = Number(val) || s.price;
+      saveState();
+      renderCashTab();
+    }
+
+    function deleteServiceItem(id) {
+      if (state.services.length <= 1) return;
+      state.services = state.services.filter(x => x.id !== id);
+      saveState();
+      renderServicesTab();
+    }
+
+    function renderSecurityTab() {
+      const dayCardsHtml = DAY_KEYS.map(k => {
+        const d = state.schedule.days[k];
+        return `
+          <div class="day-sched-card">
+            <div class="day-sched-top">
+              <strong>${DAY_LABELS[k]}</strong>
+              <span style="font-size:11.5px;color:var(--muted);">${formatDaySummary(d)}</span>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;">
+              <span>Turno de mañana</span>
+              <label style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;">
+                <input type="checkbox" ${d.closedMorning ? 'checked' : ''} onchange="toggleDayTurn('${k}','morning',this.checked)" style="width:auto;" />
+                Cerrado mañana
+              </label>
+            </div>
+            <div class="time-pair" style="${d.closedMorning ? 'opacity:0.45;' : ''}">
+              <div>
+                <label>Abre mañana</label>
+                <input type="time" value="${d.morningOpen}" ${d.closedMorning ? 'disabled' : ''} onchange="updateDayTime('${k}','morningOpen',this.value)" />
+              </div>
+              <div>
+                <label>Cierra mañana</label>
+                <input type="time" value="${d.morningClose}" ${d.closedMorning ? 'disabled' : ''} onchange="updateDayTime('${k}','morningClose',this.value)" />
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-top:10px;">
+              <span>Turno de tarde</span>
+              <label style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;">
+                <input type="checkbox" ${d.closedAfternoon ? 'checked' : ''} onchange="toggleDayTurn('${k}','afternoon',this.checked)" style="width:auto;" />
+                Cerrado tarde
+              </label>
+            </div>
+            <div class="time-pair" style="${d.closedAfternoon ? 'opacity:0.45;' : ''}">
+              <div>
+                <label>Abre tarde</label>
+                <input type="time" value="${d.afternoonOpen}" ${d.closedAfternoon ? 'disabled' : ''} onchange="updateDayTime('${k}','afternoonOpen',this.value)" />
+              </div>
+              <div>
+                <label>Cierra tarde</label>
+                <input type="time" value="${d.afternoonClose}" ${d.closedAfternoon ? 'disabled' : ''} onchange="updateDayTime('${k}','afternoonClose',this.value)" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const slotChipsHtml = state.schedule.slots.map(t => `
+        <span class="slot-chip">
+          ${t}
+          <button type="button" title="Quitar hora" onclick="removeSlotChip('${t}')">×</button>
+        </span>
+      `).join('');
+
+      document.getElementById('tab-seguridad').innerHTML = `
+        <h3 style="font-size:22px;margin-bottom:4px;">Horarios por Día, Teléfono de Avisos y PIN</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
+          Configura la apertura o cierre de cada día, añade o elimina horas de reserva y guarda el teléfono del propietario para avisos por WhatsApp.
+        </p>
+
+        <div class="schedule-grid" style="margin-bottom:18px;">
+          ${dayCardsHtml}
+        </div>
+
+        <div class="day-sched-card" style="margin-bottom:18px;">
+          <strong style="display:block;font-size:13.5px;margin-bottom:6px;">Horas disponibles para citas</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="newSlotTime" type="time" value="10:00" style="max-width:150px;" />
+            <button type="button" class="btn btn-dark" onclick="addSlotChip()">+ Añadir hora</button>
+          </div>
+          <div class="chips-wrap">
+            ${slotChipsHtml || '<span style="font-size:12px;color:var(--muted);">No hay horas añadidas.</span>'}
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label for="ownerPhoneInput">Teléfono del propietario para avisos (WhatsApp)</label>
+            <div style="display:flex;gap:8px;">
+              <input id="ownerPhoneInput" type="tel" value="${state.ownerPhone || ''}" placeholder="Ej: 34603024113 o 603024113" />
+              <button type="button" class="btn btn-accent" onclick="saveOwnerPhone()">Guardar móvil</button>
+            </div>
+          </div>
+          <div>
+            <label for="newPinInput">Cambiar código PIN del propietario</label>
+            <div style="display:flex;gap:8px;">
+              <input id="newPinInput" type="text" inputmode="numeric" maxlength="8" placeholder="Nuevo PIN (ej. 4321)" />
+              <button type="button" class="btn btn-dark" onclick="saveNewPin()">Guardar PIN</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="securityNotice" class="inline-notice"></div>
+
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span style="font-size:12px;color:var(--muted);">Datos guardados en localStorage. El envío por WhatsApp abre wa.me con el mensaje listo (sin envío automático en segundo plano sin API).</span>
+          <button type="button" class="btn btn-outline" onclick="resetDemoData()">Restaurar datos iniciales</button>
+        </div>
+      `;
+    }
+
+    function toggleDayTurn(dayKey, turn, isClosed) {
+      const d = state.schedule.days[dayKey];
+      if (turn === 'morning') {
+        d.closedMorning = isClosed;
+        if (!isClosed && !d.morningOpen) d.morningOpen = '09:30';
+        if (!isClosed && !d.morningClose) d.morningClose = '13:30';
+      } else {
+        d.closedAfternoon = isClosed;
+        if (!isClosed && !d.afternoonOpen) d.afternoonOpen = '16:30';
+        if (!isClosed && !d.afternoonClose) d.afternoonClose = '20:00';
+      }
+      saveState();
+      updateOpenStatus();
+      renderSecurityTab();
+    }
+
+    function updateDayTime(dayKey, field, val) {
+      state.schedule.days[dayKey][field] = val;
+      saveState();
+      updateOpenStatus();
+      renderSecurityTab();
+    }
+
+    function addSlotChip() {
+      const val = document.getElementById('newSlotTime').value;
+      if (!val) return;
+      if (!state.schedule.slots.includes(val)) {
+        state.schedule.slots.push(val);
+        state.schedule.slots.sort();
+        saveState();
+      }
+      renderSecurityTab();
+    }
+
+    function removeSlotChip(slot) {
+      state.schedule.slots = state.schedule.slots.filter(x => x !== slot);
+      saveState();
+      renderSecurityTab();
+    }
+
+    function saveOwnerPhone() {
+      const inputEl = document.getElementById('ownerPhoneInput');
+      if (!inputEl) return;
+      const digits = inputEl.value.replace(/\D+/g, '');
+      if (digits.length < 9) {
+        setInlineNotice('securityNotice', 'Introduce un número de teléfono válido (al menos 9 dígitos).');
+        return;
+      }
+      state.ownerPhone = normalizeWaPhone(digits);
+      saveState();
+      syncSalonWhatsappLink();
+      renderSecurityTab();
+      setInlineNotice('securityNotice', 'Teléfono de avisos guardado: +' + state.ownerPhone);
+    }
+
+    function saveNewPin() {
+      const p = document.getElementById('newPinInput').value.trim();
+      if (p.length < 4) {
+        setInlineNotice('securityNotice', 'El PIN debe tener al menos 4 caracteres.');
+        return;
+      }
+      state.pin = p;
+      saveState();
+      setInlineNotice('securityNotice', 'Código PIN actualizado correctamente.');
+    }
+
+    function resetDemoData() {
+      const currentPin = state.pin;
+      const currentPhone = state.ownerPhone;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      state.pin = currentPin;
+      state.ownerPhone = currentPhone;
+      state.ownerUnlocked = true;
+      saveState();
+      updateMyCount();
+      renderOwnerTabs();
+      updateOpenStatus();
+      syncSalonWhatsappLink();
+      setInlineNotice('securityNotice', 'Datos iniciales restaurados.');
+    }
+
+    updateOpenStatus();
+    renderServicesList();
+    updateMyCount();
+    syncSalonWhatsappLink();
+    updateAlertBadge();
+    if (state.ownerUnlocked) {
+      openOwnerPanel();
+    }
+  </script>
+</body>
+</html>
