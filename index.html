@@ -751,6 +751,22 @@
       cursor: pointer;
       text-decoration: none;
     }
+    /* Demo: la zona privada (panel del propietario / PIN) está desactivada */
+    #ownerPanel,
+    #pinModal {
+      display: none !important;
+    }
+
+    #publicSite {
+      display: block !important;
+    }
+
+    .private-access-notice {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
     .owner-discrete-link:hover {
       opacity: 1;
       text-decoration: underline;
@@ -1046,9 +1062,10 @@
       </div>
       <div class="footer-bottom-meta">
         <span style="font-size:11.5px;color:var(--muted);">Sistema desarrollado por <strong>HabbiConect</strong></span>
-        <button type="button" id="ownerBtn" class="owner-discrete-link" onclick="handleOwnerAccess()">
-          Acceso interno <span id="alertBadge" class="alert-badge" style="display:none;">0</span>
+        <button type="button" id="ownerBtn" class="owner-discrete-link" onclick="showPrivateAccessNotice()" aria-describedby="privateAccessNotice">
+          Acceso interno
         </button>
+        <span id="privateAccessNotice" class="private-access-notice" role="status" aria-live="polite" hidden>Acceso privado disponible en la versión contratada</span>
       </div>
     <p class="optis-demo-note"><a href="https://optis.es" target="_blank" rel="noopener noreferrer">Web de demostración realizada por OPTIS · optis.es</a></p>
     </div>
@@ -1746,6 +1763,12 @@
       }
     }
 
+    /* Demo OPTIS: la zona privada no funciona. «Acceso interno» solo muestra un aviso. */
+    function showPrivateAccessNotice() {
+      const n = document.getElementById('privateAccessNotice');
+      if (n) n.hidden = false;
+    }
+
     /* Acceso Propietario con PIN y bloqueo temporal tras 5 intentos */
     function handleOwnerAccess() {
       if (state.ownerUnlocked) {
@@ -1795,6 +1818,11 @@
     }
 
     function openOwnerPanel() {
+      // Demo OPTIS: panel del propietario desactivado; se mantiene siempre la web pública.
+      document.getElementById('ownerPanel').style.display = 'none';
+      document.getElementById('publicSite').style.display = 'block';
+      showPrivateAccessNotice();
+      return;
       (state.ownerAlerts || []).forEach(al => { al.read = true; });
       saveState();
       document.getElementById('publicSite').style.display = 'none';
