@@ -6,6 +6,14 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Peluquería Marfil UNISEX · Maracena (Granada)</title>
   <meta name="description" content="Peluquería Marfil UNISEX en Maracena (Granada). Atención personalizada por Elena y Marcos, cita online 24/7, carta de servicios y tarifas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Peluquería Marfil UNISEX" />
+  <meta property="og:title" content="Peluquería Marfil UNISEX · Maracena (Granada)" />
+  <meta property="og:description" content="Peluquería Marfil UNISEX en Maracena (Granada). Atención personalizada por Elena y Marcos, cita online 24/7, carta de servicios y tarifas." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e1916'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23faf7f2'%3EM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -38,6 +46,8 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    /* Las anclas no quedan tapadas por la cabecera fija */
+    #inicio, #reservar, #tarifas, #galeria, #conocenos { scroll-margin-top: 84px; }
     body {
       margin: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -730,6 +740,78 @@
       text-decoration: underline;
     }
 
+    /* Redes sociales (iconos SVG inline) */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .social-link svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .social-link:focus-visible,
+    .featured-card:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 2px;
+    }
+
+    .social-caption {
+      margin: 14px 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-social {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-social .social-caption {
+      margin: 0;
+    }
+
+    .sr-only-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
     .footer-bottom-meta {
       margin-top: 16px;
       padding-top: 12px;
@@ -902,14 +984,15 @@
             </div>
 
             <form id="bookingForm" onsubmit="confirmBooking(event)">
+              <div id="bookingError" role="alert" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:12.5px;"></div>
               <div class="form-fields">
                 <div>
                   <label for="clientName">Nombre completo *</label>
-                  <input id="clientName" type="text" required placeholder="Ej: Laura García" />
+                  <input id="clientName" type="text" autocomplete="name" required placeholder="Ej: Laura García" />
                 </div>
                 <div>
                   <label for="clientPhone">Teléfono móvil *</label>
-                  <input id="clientPhone" type="tel" required placeholder="Ej: 612 345 678" />
+                  <input id="clientPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej: 612 345 678" />
                 </div>
                 <div class="full">
                   <label for="clientNote">Nota opcional (ej. pelo largo, referencia)</label>
@@ -945,7 +1028,7 @@
         <h2 class="sec-title">Trabajos y Estilo</h2>
         <p class="sec-sub">Cortes definidos, coloración cuidada y acabados adaptados a cada persona.</p>
         <div class="grid-3">
-          <div class="featured-card" onclick="quickPickService('balayage-color')">
+          <div class="featured-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="quickPickService('balayage-color')">
             <div class="featured-img-wrap">
               <img
                 src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80"
@@ -958,7 +1041,7 @@
               <div style="font-size:12px;color:var(--muted);">Tonos equilibrados y brillo natural</div>
             </div>
           </div>
-          <div class="featured-card" onclick="quickPickService('corte-caballero')">
+          <div class="featured-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="quickPickService('corte-caballero')">
             <div class="featured-img-wrap">
               <img
                 src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80"
@@ -971,7 +1054,7 @@
               <div style="font-size:12px;color:var(--muted);">Líneas limpias y fácil peinado</div>
             </div>
           </div>
-          <div class="featured-card" onclick="quickPickService('corte-barba')">
+          <div class="featured-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="quickPickService('corte-barba')">
             <div class="featured-img-wrap">
               <img
                 src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80"
@@ -1014,6 +1097,14 @@
             <a id="whatsappSalonLink" href="https://wa.me/34603024113?text=Hola%2C%20quer%C3%ADa%20consultar%20informaci%C3%B3n%20en%20Peluquer%C3%ADa%20Marfil." target="_blank" rel="noopener" class="btn btn-accent" style="width:100%;">
               Consultar por WhatsApp
             </a>
+            <p class="social-caption">Síguenos y encuéntranos</p>
+            <div class="social-links" role="group" aria-label="Redes sociales y contacto">
+              <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (enlace de ejemplo)" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+              <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (enlace de ejemplo)" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
+              <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok (enlace de ejemplo)" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.7-.3-3.9-1.1v6.1c0 3.4-2.4 5.7-5.5 5.7A5.4 5.4 0 0 1 5.6 15c0-3.1 2.6-5.5 5.8-5.3v3.1c-1.5-.2-2.7.7-2.7 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.4-1 2.4-2.7V3h3.2z"/></svg></a>
+              <a class="social-link" data-social="whatsapp" href="https://wa.me/34603024113?text=Hola%2C%20quer%C3%ADa%20consultar%20informaci%C3%B3n%20en%20Peluquer%C3%ADa%20Marfil." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de la peluquería" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.8.7.8-2.8-.2-.3A7.6 7.6 0 1 1 12 19.6zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg></a>
+              <a class="social-link" href="https://www.google.com/maps/search/?api=1&amp;query=Peluquer%C3%ADa+Marfil+Maracena+Granada" target="_blank" rel="noopener noreferrer" aria-label="Buscar Peluquería Marfil en Google Maps" title="Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1060,6 +1151,16 @@
           SOLICITAR INFORMACIÓN A OPTIS
         </a>
       </div>
+      <div class="footer-social">
+        <span class="social-caption">Síguenos en redes</span>
+        <div class="social-links" role="group" aria-label="Redes sociales y contacto">
+              <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (enlace de ejemplo)" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+              <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (enlace de ejemplo)" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
+              <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok (enlace de ejemplo)" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.7-.3-3.9-1.1v6.1c0 3.4-2.4 5.7-5.5 5.7A5.4 5.4 0 0 1 5.6 15c0-3.1 2.6-5.5 5.8-5.3v3.1c-1.5-.2-2.7.7-2.7 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.4-1 2.4-2.7V3h3.2z"/></svg></a>
+              <a class="social-link" data-social="whatsapp" href="https://wa.me/34603024113?text=Hola%2C%20quer%C3%ADa%20consultar%20informaci%C3%B3n%20en%20Peluquer%C3%ADa%20Marfil." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de la peluquería" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.8.7.8-2.8-.2-.3A7.6 7.6 0 1 1 12 19.6zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg></a>
+              <a class="social-link" href="https://www.google.com/maps/search/?api=1&amp;query=Peluquer%C3%ADa+Marfil+Maracena+Granada" target="_blank" rel="noopener noreferrer" aria-label="Buscar Peluquería Marfil en Google Maps" title="Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></a>
+            </div>
+      </div>
       <div class="footer-bottom-meta">
         <span style="font-size:11.5px;color:var(--muted);">Sistema desarrollado por <strong>HabbiConect</strong></span>
         <button type="button" id="ownerBtn" class="owner-discrete-link" onclick="showPrivateAccessNotice()" aria-describedby="privateAccessNotice">
@@ -1072,17 +1173,18 @@
   </footer>
 
   <!-- Modal Mis Citas (privado por teléfono de 9 dígitos) -->
-  <div id="myModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div id="myModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="myModalTitle">
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="font-size:24px;">Mis citas</h3>
-        <button type="button" class="btn btn-outline" style="padding:5px 11px;" onclick="closeMyAppointments()">✕</button>
+        <h3 id="myModalTitle" style="font-size:24px;">Mis citas</h3>
+        <button type="button" class="btn btn-outline" style="padding:5px 11px;" onclick="closeMyAppointments()" aria-label="Cerrar Mis citas">✕</button>
       </div>
       <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">
         Introduce tu número de teléfono móvil (9 dígitos) para consultar o cancelar únicamente tus propias citas.
       </p>
       <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <input id="filterPhone" type="tel" placeholder="Tu teléfono móvil (ej: 612 345 678)" oninput="renderMyList()" />
+        <label for="filterPhone" class="sr-only-label">Tu teléfono móvil (9 dígitos)</label>
+        <input id="filterPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Tu teléfono móvil (ej: 612 345 678)" oninput="renderMyList()" />
         <button type="button" class="btn btn-dark" style="flex-shrink:0;" onclick="renderMyList()">Buscar</button>
       </div>
       <div id="myAppointmentsList"></div>
@@ -1110,7 +1212,14 @@
   <script>
     const STORAGE_KEY = 'marfil_unisex_state_v4';
     const CLIENT_SESSION_KEY = 'marfil_client_session_v1';
-    const todayStr = new Date().toISOString().split('T')[0];
+    // Fecha local (Europe/Madrid), no UTC: evita que «hoy» sea el día anterior.
+    function localISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+    const todayStr = localISODate(new Date());
 
     const DEFAULT_STATE = {
       pin: '1234',
@@ -1324,12 +1433,8 @@
             message: waText
           })
         }).catch(() => {});
-      } else {
-        try {
-          const popup = window.open(waUrl, '_blank', 'noopener');
-          if (popup) deliveryMode = 'whatsapp_auto';
-        } catch {}
       }
+      // Demo OPTIS: no se abre WhatsApp ni se envía ningún aviso real al reservar o cancelar.
 
       const prefix = isCancel ? '❌ CANCELADA · ' : '';
       state.ownerAlerts.unshift({
@@ -1350,6 +1455,7 @@
       const targetPhone = normalizeWaPhone(state.ownerPhone);
       const msg = encodeURIComponent('Hola, quería consultar información en Peluquería Marfil.');
       linkEl.href = 'https://wa.me/' + targetPhone + '?text=' + msg;
+      document.querySelectorAll('a[data-social="whatsapp"]').forEach(a => { a.href = 'https://wa.me/' + targetPhone + '?text=' + msg; });
     }
 
     function updateAlertBadge() {
@@ -1420,7 +1526,7 @@
 
       document.getElementById('scheduleText').innerHTML = DAY_KEYS.map(k =>
         '<strong>' + DAY_LABELS[k] + ':</strong> ' + formatDaySummary(state.schedule.days[k])
-      ).join('<br>');
+      ).join('<br>') + '<br><strong>Domingo:</strong> Cerrado';
     }
 
     /* Servicios, categorías y flujo de reserva en 3 pasos */
@@ -1455,7 +1561,7 @@
       }).join('');
 
       document.getElementById('featuredGrid').innerHTML = state.services.map(s => `
-        <div class="featured-card" onclick="quickPickService('${s.id}')">
+        <div class="featured-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="quickPickService('${s.id}')">
           <div class="featured-img-wrap">
             <img src="${s.img}" onerror="this.src='https://placehold.co/600x360/f3ece2/1e1916?text=Marfil'" alt="${s.name}" />
             <span class="price-tag">${s.price}€</span>
@@ -1554,7 +1660,7 @@
       for (let i = 0; i < 6; i++) {
         const d = new Date(base);
         d.setDate(base.getDate() + i);
-        const iso = d.toISOString().split('T')[0];
+        const iso = localISODate(d);
         days.push({
           iso,
           top: i === 0 ? 'HOY' : (i === 1 ? 'MAÑANA' : dayNames[d.getDay()]),
@@ -1579,21 +1685,30 @@
         .filter(a => a.date === selectedDay && a.status !== 'Cancelada' && (selectedSpec === 'Cualquiera' || a.specialist === selectedSpec))
         .map(a => a.time);
 
-      const freeSlots = allowedSlots.filter(t => !takenTimes.includes(t));
+      const nowD = new Date();
+      const nowMins = nowD.getHours() * 60 + nowD.getMinutes();
+      const isPastSlot = (t) => selectedDay === localISODate(nowD) && timeToMins(t) <= nowMins;
+      const freeSlots = allowedSlots.filter(t => !takenTimes.includes(t) && !isPastSlot(t));
       if (!freeSlots.includes(selectedSlot)) {
         selectedSlot = freeSlots[0] || '';
       }
 
       if (!allowedSlots.length) {
-        document.getElementById('slotsGrid').innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:var(--muted);padding:8px 0;">Sin horas configuradas para este día.</div>';
+        document.getElementById('slotsGrid').innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:var(--muted);padding:8px 0;">Cerrado este día. Elige otro día.</div>';
+      } else if (!freeSlots.length) {
+        document.getElementById('slotsGrid').innerHTML = allowedSlots.map(t => `
+            <button type="button" class="slot-btn taken" disabled>${t}</button>`).join('') +
+          '<div style="grid-column:1/-1;font-size:13px;color:var(--muted);padding:8px 0;">No quedan horas libres este día. Elige otro día.</div>';
       } else {
         document.getElementById('slotsGrid').innerHTML = allowedSlots.map(t => {
-          const isTaken = takenTimes.includes(t);
+          const isPast = isPastSlot(t);
+          const isTaken = takenTimes.includes(t) || isPast;
           const isSel = !isTaken && t === selectedSlot;
           return `
             <button type="button"
               class="slot-btn ${isTaken ? 'taken' : (isSel ? 'selected' : '')}"
               ${isTaken ? 'disabled' : ''}
+              ${isPast ? 'aria-label="' + t + ' (hora pasada)"' : ''}
               onclick="pickSlot('${t}')">${t}</button>
           `;
         }).join('');
@@ -1624,6 +1739,17 @@
       const phone = document.getElementById('clientPhone').value.trim();
       const note = document.getElementById('clientNote').value.trim();
       if (!name || !phone || !selectedSlot) return;
+      const phoneDigits = normalizePhoneDigits(phone).replace(/^0034/, '').replace(/^34(?=\d{9}$)/, '');
+      const errBox = document.getElementById('bookingError');
+      if (!/^[6789]\d{8}$/.test(phoneDigits)) {
+        if (errBox) {
+          errBox.textContent = 'Introduce un teléfono móvil válido de 9 dígitos (por ejemplo, 612 345 678).';
+          errBox.style.display = 'block';
+        }
+        document.getElementById('clientPhone').focus();
+        return;
+      }
+      if (errBox) errBox.style.display = 'none';
 
       const appt = {
         id: 'MF-' + Math.floor(200 + Math.random() * 799),
@@ -1649,7 +1775,7 @@
       box.innerHTML =
         '<strong>✓ Cita confirmada (' + appt.id + ')</strong><br>' +
         srv.name + ' con ' + appt.specialist + ' · ' + formatNiceDate(appt.date) + ' a las ' + appt.time + 'h (' + appt.client + ').<br>' +
-        '<span style="display:inline-block;margin-top:6px;font-size:12.5px;color:#166534;">Notificación registrada y enviada automáticamente al salón.</span>';
+        '<span style="display:inline-block;margin-top:6px;font-size:12.5px;color:#166534;">Reserva de demostración: se guarda solo en este navegador y no se envía al salón.</span>';
 
       document.getElementById('bookingForm').reset();
       selectedSlot = '';
@@ -1758,7 +1884,7 @@
       if (container) {
         const notice = document.createElement('div');
         notice.style.cssText = 'margin-top:8px;padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12.5px;';
-        notice.innerHTML = '<strong>✓ Cita cancelada (' + appt.id + ')</strong> · Se ha enviado el aviso de cancelación al salón y el hueco vuelve a estar libre.';
+        notice.innerHTML = '<strong>✓ Cita cancelada (' + appt.id + ')</strong> · El hueco vuelve a estar libre. (Demo: no se envía ningún aviso al salón.)';
         container.prepend(notice);
       }
     }
